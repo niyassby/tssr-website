@@ -1,0 +1,75 @@
+// Every static file lives in /public. Reference them through this map so paths stay in one place.
+
+export const images = {
+  heroBg: "/images/hero-bg.jpg",
+  about: "/images/about.png",
+  brand: {
+    logoMark: "/images/brand/logo-mark.svg",
+    logoFull: "/images/brand/logo-full.svg",
+    logoPng: "/images/brand/logo.png",
+    tscc: "/images/brand/tscc.png",
+    pdfHeadSvg: "/images/brand/pdf-head.svg",
+    pdfHeadPng: "/images/brand/pdf-head.png",
+    seal: "/images/brand/seal.png",
+  },
+  courses: {
+    teachersTraining: "/images/courses/teachers-training.jpg",
+    humanResources: "/images/courses/human-resources.jpg",
+    paramedical: "/images/courses/paramedical.jpg",
+    skillDevelopment: "/images/courses/skill-development.jpg",
+    ayurveda: "/images/courses/ayurveda.jpg",
+    management: "/images/courses/management.jpg",
+  },
+  gallery: ["/images/gallery/gallery-5.jpeg", "/images/gallery/gallery-8.jpeg", "/images/gallery/gallery-3.jpeg"],
+  centers: {
+    steps: "/images/centers/steps-ttc-academy.jpeg",
+    ease: "/images/centers/ease-educational-hub.jpeg",
+    chiropractic: "/images/centers/chiropractic-academy.jpeg",
+    alWarda: "/images/centers/al-warda-womens-college.jpeg",
+  },
+  franchiseIcons: {
+    i02: "/images/icons/franchise-02.png",
+    i05: "/images/icons/franchise-05.png",
+    i06: "/images/icons/franchise-06.png",
+  },
+  // Same order as the original Logos.jsx import list.
+  partners: [
+    "/images/partners/partner-1.jpg",
+    "/images/partners/partner-1.png",
+    "/images/partners/partner-2.jpg",
+    "/images/partners/partner-2.png",
+    "/images/partners/partner-3.jpg",
+    "/images/partners/partner-3.png",
+    "/images/partners/partner-4.jpg",
+    "/images/partners/partner-4.png",
+    "/images/partners/partner-5.jpg",
+    "/images/partners/partner-5.png",
+    "/images/partners/partner-6.jpg",
+    "/images/partners/partner-6.png",
+    "/images/partners/partner-7.png",
+    "/images/partners/partner-8.png",
+    "/images/partners/partner-9.png",
+    "/images/partners/partner-10.png",
+    "/images/partners/partner-11.png",
+  ],
+  avatarPlaceholder:
+    "https://upload.wikimedia.org/wikipedia/commons/7/7c/Profile_avatar_placeholder_large.png?20150327203541",
+};
+
+export const documents = {
+  academicCalendar: "/documents/academic-calendar.pdf",
+  studentAffidavit: "/documents/student-affidavit.pdf",
+  sampleMarkList: "/documents/sample-mark-list.pdf",
+  sampleCertificate: "/documents/sample-certificate.pdf",
+  franchiseApplicationForm: "/documents/franchise-application-form.pdf",
+  franchiseTerms: "/documents/franchise-terms-and-conditions.pdf",
+  tssrCourses: "/documents/tssr-courses.pdf",
+  franchiseRequest: "/documents/franchise-request-format.pdf",
+  checklist: "/documents/tssr-checklist.pdf",
+  verificationFormat: "/documents/verification-report-format.pdf",
+  brochure: "/documents/tssr-council-brochure.pdf",
+  circular: "/documents/tssr-circular.pdf",
+  franchiseRenewal: "/documents/franchise-renewal-form.pdf",
+  refundPolicy: "/documents/tssr-refund-policy.pdf",
+  faqs: "/documents/faqs.pdf",
+};

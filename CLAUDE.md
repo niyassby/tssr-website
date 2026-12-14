@@ -40,6 +40,16 @@ npm run lint     # eslint (eslint-config-next, flat config)
 npm audit        # security check — keep at 0 high/critical
 ```
 
+`typescript` is a dev dependency only because `eslint-config-next` needs it (pinned `<6.1`).
+The project itself is JavaScript.
+
+## Verifying "no design change"
+
+Any UI refactor must keep the layout pixel-identical to the original. The method used for the
+migration (comparing element boxes per route against the `master` build) is described in
+`docs/MIGRATION_REPORT.md` §2. Watch out for `loading="lazy"` on images whose natural size
+drives a section's width (home gallery/courses/study centres): it changes layout.
+
 ## Environment variables (`.env.local`, never committed)
 
 | Name | Used for |
@@ -59,8 +69,10 @@ src/
   app/                   Next.js routes ONLY (page.jsx, layout.jsx, metadata, sitemap, robots)
   components/
     ui/                  shadcn/ui primitives (+ AnimatedCheck/AnimatedX, MultiSelect, DayPicker)
-    layout/              site chrome: Header (NavMenu), Navbar, MobileNav, Footer, PageHeader
-    sections/<page>/     presentational sections of marketing pages (home, about, franchise)
+    layout/              site chrome: NavMenu (header), Navbar, NavLink, MobileNav, Footer,
+                         PageHeader, NotFoundView
+    seo/                 JsonLd
+    sections/<page>/     sections of marketing pages (home, about, franchise, accreditation, tscc)
   features/<domain>/     interactive client features + their page views
                          (hall-ticket, result, verification, atc, events, contact, gallery, …)
   providers/             client providers (React Query, AOS, Toaster, legacy hash redirect)

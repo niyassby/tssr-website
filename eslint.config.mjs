@@ -13,7 +13,7 @@ export default defineConfig([
   },
   {
     // Upstream shadcn/ui source — kept byte-for-byte; don't "fix" generated code.
-    files: ["src/components/ui/**", "src/hooks/use-mobile.js"],
+    files: ["src/components/ui/**"],
     rules: {
       "react-hooks/purity": "off",
       "react-hooks/set-state-in-effect": "off",

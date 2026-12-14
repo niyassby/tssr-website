@@ -1,4 +1,4 @@
-import { Call02Icon, GlobalIcon, Location01Icon, Mail01Icon } from 'hugeicons-react';
+import { Call02Icon, GlobalIcon, Location01Icon, Mail01Icon } from "@/components/icons/hugeicons";
 const contactList = [
     {
       icon: Location01Icon,

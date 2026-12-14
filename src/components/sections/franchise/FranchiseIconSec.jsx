@@ -7,14 +7,14 @@ const img3 = images.franchiseIcons.i06
 const featureList = [
     {
          imgUrl: img1,
-         title: 'Normal Discussion',
-         titleSpan: 'Room',
+         title: 'Initial',
+         titleSpan: 'Discussion',
          btnText: 'TSSR Council conduct a normal discussion with the institution management about their course requirements.',
      },
  
      {
          imgUrl: img2,
-         title: 'Find Great Solution',
+         title: 'Choose the Right',
          titleSpan: 'Courses',
          btnText: 'TSSR Council provide the best solution by opting best courses according the criteria management proposed.',
      },
@@ -22,7 +22,7 @@ const featureList = [
     
      {
          imgUrl: img3,
-         title: 'Grow Education',
+         title: 'Grow as an Education',
          titleSpan: 'Leader',
          btnText: 'Get Franchise from TSSR Council to give quality education to students who joins the institution and thus increase the status of institution.',
      },

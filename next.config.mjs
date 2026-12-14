@@ -1,5 +1,31 @@
 /** @type {import('next').NextConfig} */
+const isDev = process.env.NODE_ENV !== "production";
+
+// O9: the "Study Centre Login" button and hall-ticket QR codes need the portal URL.
+if (!isDev && !process.env.NEXT_PUBLIC_APP_URL) {
+  console.warn("\n[tssr-website] NEXT_PUBLIC_APP_URL is not set: \"Study Centre Login\" will point to /login.\n");
+}
+
+// Content-Security-Policy (O15). Next.js injects inline scripts, so 'unsafe-inline' is needed without nonces;
+// the policy still blocks scripts, frames, plugins and form posts from any other origin.
+// connect-src/img-src allow https: because API images (gallery, student photos) are served from storage hosts.
+const contentSecurityPolicy = [
+  "default-src 'self'",
+  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""} https://checkout.razorpay.com https://*.razorpay.com`,
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob: https:",
+  "font-src 'self' data:",
+  `connect-src 'self' https:${isDev ? " ws: http://localhost:*" : ""}`,
+  "frame-src 'self' blob: https://*.razorpay.com https://www.google.com https://maps.google.com",
+  "worker-src 'self' blob:",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "frame-ancestors 'self'",
+].join("; ");
+
 const securityHeaders = [
+  { key: "Content-Security-Policy", value: contentSecurityPolicy },
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "X-Frame-Options", value: "SAMEORIGIN" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
@@ -21,8 +47,8 @@ const nextConfig = {
   },
   async redirects() {
     return [
-      // Friendlier aliases for the legacy (misspelt) route — the original URL keeps working.
-      { source: "/state-franchise", destination: "/stage-franchise", permanent: false },
+      // Old misspelt URL (kept working for existing links and printed material).
+      { source: "/stage-franchise", destination: "/state-franchise", permanent: true },
     ];
   },
 };

@@ -6,7 +6,7 @@ import Script from 'next/script';
 import { useRouter } from 'next/navigation';
 import { useAllEvents, useRegisterEvent, useStudentEligibility } from '@/hooks/useReactQuery';
 import { Calendar1Icon, CircleDollarSign, Clock1Icon, Loader2 } from 'lucide-react';
-import { Location01Icon } from 'hugeicons-react';
+import { Location01Icon } from "@/components/icons/hugeicons";
 import { toast } from 'sonner';
 import StudentDetails from './components/StudentDetails';
 import RegForm from './components/RegForm';
@@ -177,7 +177,7 @@ function EventDetailsView({ id, initialData }) {
 
 
                     {/* RIGHT SIDE: Dynamic Action Area */}
-                    <div className="bg-gr ay-50 p-8 md:p-12 flex flex-col justify-center">
+                    <div className="bg-gray-50 p-8 md:p-12 flex flex-col justify-center">
                         <div className="relative z-10 ">
                             <h3 className="text-2xl font-bold text-gray-900 mb-6 text-center">Registration</h3>
                             <div className="flex justify-between items-center bg-indigo-50 px-4 py-1 rounded-lg mb-6 border border-indigo-100">

@@ -1,9 +1,9 @@
 # Bugs & Problems Found During the Migration Review
 
-Legend: ✅ fixed on `feature/nextjs-migration` · ⚠️ open (needs a decision, content, or backend work)
+Legend: ✅ fixed on `feature/nextjs-migration` · 🟡 partly fixed · ⚠️ open (needs a decision, content, or backend work)
 
-None of the fixes changes the visual design. Where a fix would have changed how something looks,
-it is listed as **open** instead.
+The first pass (migration) changed no visual design. The second pass (open items below) fixes visible
+bugs and content problems on request, so some text, links and buttons now differ (listed per item).
 
 ## Functional bugs
 
@@ -48,24 +48,34 @@ it is listed as **open** instead.
 | SEO7 | Gallery and events loaded only in the browser. | Fetched on the server with ISR (`revalidate` 300s / 120s) |
 | SEO8 | Navigation items were `<div onClick>`, so crawlers couldn't follow them. | Real `<a href>` via `next/link` |
 
-## Open items ⚠️
+## Open items (second pass, December 2026)
 
-| # | Where | Problem | Suggested action |
+The second pass fixed every item that could be fixed in code without inventing facts. Copy written
+in this pass is marked **(draft copy)**: TSSR Council should confirm it.
+
+| # | Where | Problem | Status |
 | --- | --- | --- | --- |
-| O1 | Event details, right panel | Class typo `bg-gr ay-50` (meant `bg-gray-50`), so the panel has no grey background. **Not changed**: fixing it would change the design. | Decide whether the grey background is wanted |
-| O2 | Home → About → "Certificate" card | Placeholder text: "Distinctively provide acces mutfuncto users whereas communicate leveraged services". | Provide real copy |
-| O3 | Home/TSCC "Get Admission", course "Readmore" | Buttons have no action. | Decide targets (e.g. `/contact`, course PDF) |
-| O4 | Footer social icons | Link to `#`; one is a **GitHub** icon. Header X/WhatsApp have no URL. | Provide real profile URLs / WhatsApp number |
-| O5 | Downloads | "Franchise Proposal" opens the same PDF as "Franchise Application Form". | Supply the proposal PDF |
-| O6 | Route `/stage-franchise` | Misspelt ("stage" instead of "state"). Kept so existing links keep working; `/state-franchise` redirects to it (307). | Later make `/state-franchise` canonical with a 301 |
-| O7 | Content consistency | "50k Testing Centres" (home) vs "1000+ Authorised Training Centres" (about/franchise). | Check figures |
-| O8 | Service / AboutTscc images | Hotlinked from `img.freepik.com` (external dependency; licensing/attribution). | Download and self-host in `public/images` |
-| O9 | `NEXT_PUBLIC_APP_URL` | If unset, "Study Centre Login" points to `/login` (the old site produced `#/undefined/login`). | Always set it in production |
-| O10 | Event details | Looks the event up in the *active* events list; a past/inactive event URL shows "not found" even though `GET_EVENT_BY_ID` exists in the API. | Use `getEventById` |
-| O11 | Hall ticket PDF | `QRCode.toDataURL()` (a Promise) is passed straight to react-pdf `<Image src>`. It works, but is fragile. | Resolve the data URL before rendering |
-| O12 | Certificate verification | Status badge says "Pass/Fail" for certificate issued/revoked. | Use "Valid/Revoked" |
-| O13 | Dead code | Legacy HTML `HallTicket` component + `react-to-print` (unused), `public/documents/faqs.pdf`, `templates/*`, `logo-alt.png`, unused shadcn components (sidebar, avatar, breadcrumb, dropdown-menu, tooltip, skeleton). | Remove when confirmed unused |
-| O14 | Dependencies | `hugeicons-react` deprecated → `@hugeicons/react`; `aos` unmaintained. | Follow-up PR |
-| O15 | Security | No Content-Security-Policy; `localStorage` token read in axios; contact endpoint has no CAPTCHA. | See `SECURITY_AUDIT.md` |
-| O16 | Lint warnings (2) | `MultiSelect` combobox missing `aria-controls/aria-expanded`; unused `handlePrint` in `HTpdf.jsx`. | Minor |
-| O17 | Footer year | Pages are statically generated, so `© {year}` updates on the next build/revalidation. | Rebuild yearly, or make the footer year client-side |
+| O1 | Event details, right panel | Class typo `bg-gr ay-50`, so the panel had no grey background. | ✅ `bg-gray-50` (the panel is now light grey, as intended) |
+| O2 | Home → About → "Certificate" card | Placeholder "Distinctively provide acces mutfuncto users…". | ✅ "Every TSSR Council certificate can be verified online, so students and employers can confirm it at any time." **(draft copy)** |
+| O3 | Home/TSCC "Get Admission", course "Readmore" | Buttons had no action. | ✅ "Get Admission" → `/contact`; "Readmore" opens the full course list PDF, with a descriptive `aria-label` |
+| O4 | Footer / header social icons | Footer linked to `#` and had a GitHub icon; header X/WhatsApp had no URL. | ✅ Footer Facebook/Instagram use the real profiles; GitHub replaced by WhatsApp (`wa.me/919400867461`, the customer-care number). X is hidden until a URL is set in `siteConfig.social.x`. ⚠️ Confirm the number is on WhatsApp and send the X profile if there is one |
+| O5 | Downloads | "Franchise Proposal" opens the same PDF as "Franchise Application Form". | ⚠️ Open — needs the proposal PDF from TSSR |
+| O6 | Route `/stage-franchise` | Misspelt. | ✅ Page moved to `/state-franchise`; `/stage-franchise` → 308 permanent redirect (old links keep working); menu and sitemap updated |
+| O7 | Content consistency | "50k Testing Centres" (home) vs "1000+ Authorised Training Centres" (about/franchise). | ⚠️ Open — TSSR must confirm the real figures |
+| O8 | Service / AboutTscc images | Hotlinked from `img.freepik.com`. | ⚠️ Open — self-hosting means downloading the 6+ images, which needs your OK; Freepik's licence (attribution) applies either way |
+| O9 | `NEXT_PUBLIC_APP_URL` | If unset, "Study Centre Login" points to `/login`. | ✅ `next build`/`next start` now print a warning when it is missing in production. Still set it on the server |
+| O10 | Event details | Past/inactive event URLs show "not found". | ⚠️ Not fixable on the website: the backend has no working get-by-id endpoint (`/api/events/getEventById` answers "This api not listed"). Needs backend work |
+| O11 | Hall ticket PDF | `QRCode.toDataURL()` Promise passed to react-pdf `<Image>`. | ✅ The data URL is resolved first (`HTpdf.jsx`); "Download PDF" stays disabled until it is ready |
+| O12 | Certificate verification | Badge said "Pass/Fail". | ✅ "Valid/Revoked" |
+| O13 | Dead code | Unused files and packages. | ✅ Removed legacy `HallTicket` component, `react-to-print`, `qrcode.react`, `public/documents/templates/*`, `logo-alt.png`, unused shadcn components (sidebar, avatar, breadcrumb, dropdown-menu, tooltip, skeleton), `use-mobile` hook and their Radix packages. `faqs.pdf` is now used by the new `/faqs` page |
+| O14 | Dependencies | `hugeicons-react` deprecated; `aos` unmaintained. | ✅ Moved to the official `@hugeicons/react` + `@hugeicons/core-free-icons` (same icon names via `src/components/icons/hugeicons.jsx`). ⚠️ `aos` kept: replacing it would change the animations |
+| O15 | Security | No CSP; token in `localStorage`; no CAPTCHA on contact. | 🟡 Content-Security-Policy added (`next.config.mjs`). `localStorage` token and CAPTCHA need backend changes |
+| O16 | Lint warnings (2) | MultiSelect ARIA; unused `handlePrint`. | ✅ `npm run lint`: 0 errors, 0 warnings. MultiSelect also rendered a second `<h1>` on `/atc-req`: now a `<span>` (looks the same) |
+| O17 | Footer year | Static pages froze the year at build time. | ✅ Year rendered on the client (`CurrentYear.jsx`) |
+| O18 | Mobile menu | "Home" was a plain link and the mobile menu had **no TSCC link**. | ✅ Home is a group (TSSR, TSCC) like on desktop |
+
+### Added in the second pass (from the Adviciya audit)
+
+See [`WEBSITE_AUDIT_ADVICIYA.md`](./WEBSITE_AUDIT_ADVICIYA.md) for the full list. New pages: `/faqs`
+(from TSSR's own FAQ PDF, with `FAQPage` structured data) and `/privacy-policy` **(draft copy: describes
+only what the site's forms collect; TSSR should review it)**.

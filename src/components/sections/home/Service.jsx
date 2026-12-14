@@ -17,7 +17,7 @@ const categoryList = [
       imgUrl: 'https://img.freepik.com/free-vector/female-student-listening-webinar-online_74855-6461.jpg',
       imgAlt: "category ",
       title: "1400+ Courses",
-      cate: "TSSR provide about 1400+ courses in various displines such as Technical, Computer, Aviation, Counselling, Paramedical, and many more.",
+      cate: "TSSR provide about 1400+ courses in various disciplines such as Technical, Computer, Aviation, Counselling, Paramedical, and many more.",
     },
     {
       imgUrl: 'https://img.freepik.com/free-photo/standard-quality-control-concept-m_23-2150041847.jpg',
@@ -36,7 +36,7 @@ const categoryList = [
       imgUrl: 'https://img.freepik.com/premium-photo/businessman-working-with-sign-top-service-quality-assurance-guarantee-standards-iso_186616-707.jpg',
       imgAlt: "category",
       title: "Accreditations",
-      cate: "Our Courses are accredicted and approved by iso standards and many other goverment agencies. Hence our courses are acceptable world wide all over.",
+      cate: "Our Courses are accredited and approved by iso standards and many other government agencies. Hence our courses are acceptable world wide all over.",
     },
   ];
 

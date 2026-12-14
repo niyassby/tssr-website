@@ -10,7 +10,7 @@ const img5 = images.courses.ayurveda
 const img6 = images.courses.management
 const pdf = documents.tssrCourses
 
-const courseList = [
+export const courseList = [
     {
       imgUrl: img1,
       title: 'Teachers Training Course',
@@ -24,7 +24,7 @@ const courseList = [
     {
       imgUrl: img4,
       title: 'PARAMEDICAL / HEALTH RELATED COURSES',
-      description: 'Understand spinal alignment, posture correction, and holistic chiropractic practices rooted in Indian tradition.',
+      description: 'Build practical healthcare skills for paramedical and allied health careers in hospitals, clinics and laboratories.',
     },
     {
       imgUrl: img3,
@@ -39,7 +39,7 @@ const courseList = [
     {
       imgUrl: img6,
       title: 'MANAGEMENT COURSES',
-      description: 'Master essential computer skills from basics to advanced software, networking, and IT tools.',
+      description: 'Learn business administration, office management, accounting and leadership skills for careers in any organisation.',
     },
   ];
   
@@ -65,7 +65,10 @@ export default function Course() {
                             </div>
                             <h2 className='text-2xl font-bold group-hover:text-blue-900 transition-all capitalize'>{item.title?.toLocaleLowerCase()}</h2>
                             <p className='text-sm mt-2 text-neutral-600'>{item.description}</p>
-                            <Button size='sm' className='text-sm font-medium hover:underline mt-2 bg-theme-500 hover:bg-theme-600'>Readmore</Button>
+                            <Button asChild size='sm' className='text-sm font-medium hover:underline mt-2 bg-theme-500 hover:bg-theme-600'>
+                              {/* Opens the full course list (PDF); the label names the course for screen readers. */}
+                              <a href={pdf} target='_blank' rel='noopener noreferrer' aria-label={`Read more about ${item.title.toLowerCase()} (course list PDF, opens in a new tab)`}>Readmore</a>
+                            </Button>
                         </div>
                        
                     </div>

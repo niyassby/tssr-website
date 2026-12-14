@@ -1,6 +1,6 @@
 import PageHeader from "@/components/layout/PageHeader";
 import JsonLd from "@/components/seo/JsonLd";
-import { Download04Icon, GoogleDocIcon } from "hugeicons-react";
+import { Download04Icon, GoogleDocIcon } from "@/components/icons/hugeicons";
 import { Button } from "@/components/ui/button";
 import { Card, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { documents } from "@/lib/constants/assets";

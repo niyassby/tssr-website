@@ -14,13 +14,17 @@ import {
 } from "@/components/ui/navigation-menu";
 import NavLink from "./NavLink";
 import { homeLinks, navlinks } from "@/lib/constants/navigation";
+import { cn } from "@/lib/utils";
+
+// Seven top-level items: on 1024–1279px screens use less padding so the menu fits next to the logo.
+const tight = "max-xl:px-1.5";
 
 export function Navbar() {
   return (
     <NavigationMenu className="max-lg:hidden" viewport={false} aria-label="Main navigation">
       <NavigationMenuList>
         <NavigationMenuItem>
-          <NavigationMenuTrigger className="bg-transparent ">Home</NavigationMenuTrigger>
+          <NavigationMenuTrigger className={cn("bg-transparent", tight)}>Home</NavigationMenuTrigger>
           <NavigationMenuContent>
             <ul className="grid w-[220px] gap-4">
               <li>
@@ -37,7 +41,7 @@ export function Navbar() {
         </NavigationMenuItem>
 
         <NavigationMenuItem>
-          <NavigationMenuLink asChild className={navigationMenuTriggerStyle()}>
+          <NavigationMenuLink asChild className={cn(navigationMenuTriggerStyle(), tight)}>
             <Link href="/about" className="cursor-pointer">
               About Us
             </Link>
@@ -46,7 +50,7 @@ export function Navbar() {
 
         {navlinks.map((item, index) => (
           <NavigationMenuItem key={index}>
-            <NavigationMenuTrigger className="bg-transparent ">{item.title}</NavigationMenuTrigger>
+            <NavigationMenuTrigger className={cn("bg-transparent", tight)}>{item.title}</NavigationMenuTrigger>
             <NavigationMenuContent>
               <ul className="grid w-[220px] gap-4">
                 <li className={"NavLink"}>
@@ -75,7 +79,7 @@ export function Navbar() {
         ))}
 
         <NavigationMenuItem>
-          <NavigationMenuLink asChild className={navigationMenuTriggerStyle()}>
+          <NavigationMenuLink asChild className={cn(navigationMenuTriggerStyle(), tight)}>
             <Link href="/contact" className="cursor-pointer">
               Contact Us
             </Link>

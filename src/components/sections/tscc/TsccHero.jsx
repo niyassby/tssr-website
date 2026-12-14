@@ -1,6 +1,7 @@
 "use client";
 
 import Tilt from "react-parallax-tilt";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { images } from "@/lib/constants/assets";
 
@@ -18,7 +19,7 @@ export default function TsccHero() {
               Take the test of efficiency to learn aptitudes required by a genius and prove you are
             </p>
             <div data-aos-delay="100" data-aos="fade-up" className="mt-5 inline-flex  gap-2 ">
-              <button className="py-3 px-4 text-white font-medium  bg-[#003185]">Get Admission</button>
+              <Link href="/contact" className="py-3 px-4 text-white font-medium  bg-[#003185]">Get Admission</Link>
               <button onClick={() => router.push("/certificate-verification")} className="py-3 px-4 text-white font-medium  bg-amber-500">
                 Verify Certificate
               </button>

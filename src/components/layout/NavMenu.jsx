@@ -14,9 +14,9 @@ import { PORTAL_URL, siteConfig } from "@/lib/constants/site";
 const socialIcons = [
   { icon: FaFacebookF, label: "Facebook", Link: siteConfig.social.facebook },
   { icon: FaInstagram, label: "Instagram", Link: siteConfig.social.instagram },
-  { icon: FaXTwitter, label: "X (Twitter)", Link: "" },
-  { icon: FaWhatsapp, label: "WhatsApp", Link: "" },
-];
+  { icon: FaXTwitter, label: "X (Twitter)", Link: siteConfig.social.x },
+  { icon: FaWhatsapp, label: "WhatsApp", Link: siteConfig.social.whatsapp },
+].filter((item) => item.Link); // an icon without a URL did nothing when clicked
 
 function NavMenu() {
   const [scrolling, setScrolling] = useState(false);
@@ -67,8 +67,8 @@ function NavMenu() {
       </div>
       <div className={`${scrolling ? "fixed top-0 bg-white shadow-sm py-5" : "py-5"} w-full transition-all duration-300`}>
         <div className={`w-full max-w-[85rem] px-4 mx-auto  flex items-center gap-1 justify-between bggray-500 `}>
-          <Link href="/" aria-label="TSSR Council – Home">
-            <img className="w-32 md:w-48" src={images.brand.logoFull} alt="TSSR Council logo" />
+          <Link href="/" aria-label="TSSR Council – Home" className="shrink-0">
+            <img className="w-32 md:w-48 lg:max-xl:w-32" src={images.brand.logoFull} alt="TSSR Council logo" />
           </Link>
           <Navbar />
           <div className="flex items-center gap-2">

@@ -99,3 +99,35 @@ export function eventJsonLd(event, path) {
     },
   };
 }
+
+/** FAQPage structured data. @param {{question: string, answer: string}[]} items */
+export function faqJsonLd(items) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: { "@type": "Answer", text: item.answer },
+    })),
+  };
+}
+
+/** ItemList of Course structured data. @param {{name: string, description: string}[]} courses */
+export function courseListJsonLd(courses, path) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    url: `${SITE_URL}${path}`,
+    itemListElement: courses.map((course, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      item: {
+        "@type": "Course",
+        name: course.name,
+        description: course.description,
+        provider: { "@type": "Organization", name: siteConfig.name, sameAs: SITE_URL },
+      },
+    })),
+  };
+}

@@ -5,7 +5,7 @@ import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { CheckCircle, FileText, Printer } from 'lucide-react'
 import { cn } from "@/lib/utils"
-import { CancelCircleIcon, CheckmarkCircle02Icon } from "hugeicons-react"
+import { CancelCircleIcon, CheckmarkCircle02Icon } from "@/components/icons/hugeicons"
 
 export default function ResultCard({
   result = { },

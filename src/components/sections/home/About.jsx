@@ -1,4 +1,4 @@
-import { Certificate01Icon, Rocket01Icon, VisionIcon } from "hugeicons-react";
+import { Certificate01Icon, Rocket01Icon, VisionIcon } from "@/components/icons/hugeicons";
 import { images } from "@/lib/constants/assets";
 
 export default function About() {
@@ -66,8 +66,8 @@ export default function About() {
                       Certificate
                     </h3>
                     <p className="mt-1 text-gray-600 dark:text-neutral-400">
-                      Distinctively provide acces mutfuncto users whereas
-                      communicate leveraged services
+                      Every TSSR Council certificate can be verified online,
+                      so students and employers can confirm it at any time.
                     </p>
                   </div>
                 </div>

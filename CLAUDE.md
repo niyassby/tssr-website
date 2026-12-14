@@ -25,9 +25,9 @@ migrated to **Next.js (App Router)** on branch `feature/nextjs-migration`. Never
 - shadcn/ui ("new-york" style, Radix primitives) in `src/components/ui` — **do not restyle**;
   regenerate with the shadcn CLI only if needed (`components.json`, `rsc: true`).
 - TanStack Query v5 for client data fetching/mutations; axios instance in `src/lib/api`.
-- `@react-pdf/renderer` (event slip, hall ticket PDF), `qrcode`/`qrcode.react`,
-  `react-to-print`, Swiper, AOS, react-parallax-tilt, react-infinite-logo-slider, sonner.
-- Icons: lucide-react, hugeicons-react, react-icons.
+- `@react-pdf/renderer` (event slip, hall ticket PDF), `qrcode`,
+  Swiper, AOS, react-parallax-tilt, react-infinite-logo-slider, sonner.
+- Icons: lucide-react, @hugeicons/react (via `src/components/icons/hugeicons.jsx`), react-icons.
 
 ## Commands
 
@@ -73,10 +73,11 @@ src/
                          PageHeader, NotFoundView
     seo/                 JsonLd
     sections/<page>/     sections of marketing pages (home, about, franchise, accreditation, tscc)
+    icons/               hugeicons wrappers (official @hugeicons/react, same names as the old package)
   features/<domain>/     interactive client features + their page views
                          (hall-ticket, result, verification, atc, events, contact, gallery, …)
   providers/             client providers (React Query, AOS, Toaster, legacy hash redirect)
-  hooks/                 React Query hooks (useReactQuery.js), use-mobile
+  hooks/                 React Query hooks (useReactQuery.js)
   lib/
     api/                 axios instance, endpoints, apiService, server-side fetchers
     constants/           site config, navigation links, assets map, Indian states list

@@ -47,5 +47,10 @@ export const siteConfig = {
     facebook: "https://www.facebook.com/share/1GTCvvGvZf/?mibextid=wwXIfr",
     instagram:
       "https://www.instagram.com/tssrcouncilofficial?igsh=MWRsZzVoNG12ZjUwaA%3D%3D&utm_source=qr",
+    // WhatsApp chat with the customer-care number (+91 9400867461).
+    whatsapp: "https://wa.me/919400867461",
+    // No official X (Twitter) account known yet. Icons with an empty URL are not shown;
+    // add the profile URL here and the X icon appears in the header and footer.
+    x: "",
   },
 };

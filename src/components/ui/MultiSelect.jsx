@@ -11,6 +11,7 @@ import { cn } from "@/lib/utils"
 export function MultiSelect({ options, selected, onChange, placeholder = "Select items", className, error, disabled = false }) {
   const [open, setOpen] = React.useState(false)
   const [inputValue, setInputValue] = React.useState("")
+  const listId = React.useId()
 
   const handleSelect = (value) => {
     if (selected.includes(value)) {
@@ -32,6 +33,8 @@ export function MultiSelect({ options, selected, onChange, placeholder = "Select
         disabled={disabled}
           role="combobox"
           aria-expanded={open}
+          aria-controls={listId}
+          type="button"
           className={cn(
             "flex min-h-10 w-full disabled:opacity-40 flex-wrap items-center justify-between rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2",
             className,
@@ -46,7 +49,7 @@ export function MultiSelect({ options, selected, onChange, placeholder = "Select
                     {item.name}
                   </Badge>
                 ))} */}
-                <h1 className="font-medium">{selectedItems?.length} Course Selected</h1>
+                <span className="font-medium">{selectedItems?.length} Course Selected</span>
               </>
             ) : (
               <span className="text-muted-foreground">{placeholder}</span>
@@ -57,7 +60,7 @@ export function MultiSelect({ options, selected, onChange, placeholder = "Select
           </div>
         </button>
       </PopoverTrigger>
-      <PopoverContent className="w-full p-0" align="start">
+      <PopoverContent id={listId} className="w-full p-0" align="start">
         <Command>
           <CommandInput placeholder="Search..." value={inputValue} onValueChange={setInputValue} />
           <CommandList>

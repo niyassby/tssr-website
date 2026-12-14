@@ -17,8 +17,16 @@ import {
 } from "@/components/ui/collapsible";
 import { ChevronRight, Minus, Plus } from "lucide-react";
 import Link from "next/link";
-import { Menu02Icon } from "hugeicons-react";
-import { navlinks } from "@/lib/constants/navigation";
+import { Menu02Icon } from "@/components/icons/hugeicons";
+import { homeLinks, navlinks } from "@/lib/constants/navigation";
+
+// Home (TSSR / TSCC) as a group, like the desktop menu: the mobile menu had no TSCC link.
+// Same order as the desktop menu; "About" is a plain link, the others are groups.
+const mobileGroups = [
+  { title: "Home", items: homeLinks.map((l) => ({ ...l, open: false })) },
+  { title: "About", link: "/about" },
+  ...navlinks,
+];
 
 
 export function MobileNav() {
@@ -37,26 +45,17 @@ export function MobileNav() {
           </SheetDescription>
         </SheetHeader>
         <div className="flex-1 overflow-y-auto pb-6 px-4 h-[calc(100vh-120px)] scrollbar-hide">
-          <SheetClose asChild>
-            <Link
-              href="/"
-              className="flex items-center justify-between text-sm font-medium py-3 px-4 rounded-xl hover:bg-accent hover:text-accent-foreground transition-all duration-200"
-            >
-              Home
-              <ChevronRight size={16} className="text-muted-foreground opacity-50" />
-            </Link>
-          </SheetClose>
-          <SheetClose asChild>
-            <Link
-              href="/about"
-              className="flex items-center justify-between text-sm font-medium py-3 px-4 rounded-xl hover:bg-accent hover:text-accent-foreground transition-all duration-200"
-            >
-              About
-              <ChevronRight size={16} className="text-muted-foreground opacity-50" />
-            </Link>
-          </SheetClose>
-
-          {navlinks.map((item, index) => (
+          {mobileGroups.map((item, index) => item.link ? (
+            <SheetClose asChild key={index}>
+              <Link
+                href={item.link}
+                className="flex items-center justify-between text-sm font-medium py-3 px-4 rounded-xl hover:bg-accent hover:text-accent-foreground transition-all duration-200"
+              >
+                {item.title}
+                <ChevronRight size={16} className="text-muted-foreground opacity-50" />
+              </Link>
+            </SheetClose>
+          ) : (
             <Collapsible key={index} className="group/collapsible">
               <CollapsibleTrigger asChild>
                 <button className="w-full outline-none flex items-center justify-between text-sm font-medium py-3 px-4 rounded-xl hover:bg-accent hover:text-accent-foreground transition-all duration-200">

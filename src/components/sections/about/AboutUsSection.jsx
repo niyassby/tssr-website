@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 
 function AboutUsSection() {
   return (
@@ -15,7 +17,7 @@ function AboutUsSection() {
               Franchise to institutions which conduct short term courses and
               skilled training courses in Technical and other disciplines. We
               have franchise to more than 1400+ courses and the students who
-              complete the trainining in the institute which have our franchise
+              complete the training in the institute which have our franchise
               will receive iso and other authorities recognized certificates.
               <br />
               <br />
@@ -49,6 +51,17 @@ function AboutUsSection() {
               Paramedical Council (Order No. DSGPC/TSSR/359/2023) and the Lal
               Bahadur Shastri Paramedical Council, Uttar Pradesh (Order No.
               LBSPC/141/2023).
+              <br />
+              <br />
+              {/* TSCC wording from TSSR Council's own FAQ document (audit #6: About Us never mentioned TSCC). */}
+              TSCC – TSSR Skill Certification Council is a division of TSSR
+              Council. TSCC conducts skill testing and certification
+              assessments, so that people who learned a skill outside a formal
+              classroom can get certified.{" "}
+              <Link href="/tscc" className="underline hover:text-theme-600">
+                Learn more about TSCC
+              </Link>
+              .
             </p>
           </div>
         </div>

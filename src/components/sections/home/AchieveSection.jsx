@@ -1,4 +1,4 @@
-import { Clock01Icon, DiplomaIcon, HoldLocked01Icon, Mortarboard01Icon, Notification01Icon } from 'hugeicons-react';
+import { Clock01Icon, DiplomaIcon, HoldLocked01Icon, Mortarboard01Icon, Notification01Icon } from "@/components/icons/hugeicons";
 const achievementList = [
     {
       count: "07",

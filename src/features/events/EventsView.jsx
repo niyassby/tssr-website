@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useAllEvents } from '@/hooks/useReactQuery';
 import { Calendar1Icon } from 'lucide-react';
-import { Location01Icon } from 'hugeicons-react';
+import { Location01Icon } from "@/components/icons/hugeicons";
 
 
 function EventsView({ initialData }) {

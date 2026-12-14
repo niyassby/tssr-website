@@ -1,7 +1,6 @@
 import React from 'react';
 import { Document, Page, Text, View, StyleSheet, Image } from '@react-pdf/renderer';
 import { format } from 'date-fns';
-import QRCode from 'qrcode'
 
 // Import images
 import { images } from '@/lib/constants/assets';
@@ -55,19 +54,11 @@ const instructions = [
     'When the candidate has finished writing he/she shall stand up in the place may collect the answer book.'
 ];
 
-export const HallTicketPDFDocument = ({ studentData }) => {
-    // Use a third-party API to render the QR Code into a standard image, since react-pdf doesn't support <QRCodeSVG>
-    // const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=${encodeURIComponent(url + "/ht-verification/" + studentData?.registrationNo)}`;
-    const qrCodeDataURL = QRCode.toDataURL(url + "/ht-verification/" + studentData?.registrationNo, {
-        errorCorrectionLevel: 'M',
-        type: 'image/png',
-        margin: 0,
-        color: {
-            dark: '#000000ff',
-            light: '#ffffffff'
-        }
-    });
+/** Text encoded in the hall-ticket QR code (verification page on the study-centre portal). */
+export const hallTicketQrValue = (studentData) => url + "/ht-verification/" + studentData?.registrationNo;
 
+/** `qrCodeDataURL` is resolved by the caller (HTpdf) before rendering. */
+export const HallTicketPDFDocument = ({ studentData, qrCodeDataURL }) => {
     return (
         <Document>
             <Page size="A4" style={styles.page}>
@@ -104,7 +95,7 @@ export const HallTicketPDFDocument = ({ studentData }) => {
                                 <View style={styles.profileImg} />
                             )}
                             <View style={styles.qrContainer}>
-                                <Image src={qrCodeDataURL} style={styles.qrImage} />
+                                {qrCodeDataURL ? <Image src={qrCodeDataURL} style={styles.qrImage} /> : <View style={styles.qrImage} />}
                                 <Text style={styles.qrText}>Scan and verify</Text>
                             </View>
                         </View>

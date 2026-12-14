@@ -92,3 +92,35 @@ Full map: `src/lib/constants/assets.js`.
 
 ### Bug fixes
 25 functional/a11y bugs fixed. See `BUGS_AND_ISSUES.md` (B1–B25) and SEO fixes SEO1–SEO8.
+
+## Second pass — bug and audit fixes (December 2026)
+
+Fixes for the open items in `BUGS_AND_ISSUES.md` and the Adviciya audit (`WEBSITE_AUDIT_ADVICIYA.md`).
+Every existing page still exists; the only URL change is `/stage-franchise` → `/state-franchise`
+(old URL redirects permanently).
+
+- **New pages:** `/faqs` (from TSSR's FAQ PDF, `FAQPage` JSON-LD), `/privacy-policy` (draft).
+- **Navigation:** Certificate Verification also in Examination; FAQs in Courses menu and footer;
+  footer links Privacy Policy, Franchise Terms & Conditions, Refund Policy.
+- **Home:** "Get Admission" → `/contact`; new "Get Franchise" hero button; placeholder "Certificate"
+  text replaced; course card texts fixed; "Readmore" opens the course list PDF; spelling fixes.
+- **Pages:** Courses heading "TSSR Courses" + `Course` JSON-LD; franchise step titles; State Franchise list
+  (Delhi, Telangana); About Us explains TSCC; TSCC "Get Admission" → `/contact`.
+- **Footer/header:** real Facebook/Instagram links, WhatsApp instead of GitHub, X hidden until it has a
+  URL, client-side copyright year.
+- **Bugs:** event details grey panel class typo, hall-ticket QR resolved before PDF render,
+  certificate badge "Valid/Revoked", MultiSelect ARIA and stray `<h1>`.
+- **Security:** Content-Security-Policy header; build warns when `NEXT_PUBLIC_APP_URL` is missing.
+- **Dependencies:** `hugeicons-react` → `@hugeicons/react` + `@hugeicons/core-free-icons`; removed
+  `react-to-print`, `qrcode.react`, `@radix-ui/react-avatar`, `-dropdown-menu`, `-tooltip`, unused
+  shadcn components, `use-mobile`, `public/documents/templates`, `logo-alt.png`.
+
+## Audience-based menu (December 2026)
+
+- Header and mobile menu regrouped by audience (Adviciya audit §4): Home ▾ · About Us · Courses ▾ ·
+  Students ▾ · Training Centres ▾ · Gallery & Events ▾ · Contact Us. "Examination" and "Services" are gone;
+  all their links moved into the new groups. Footer columns renamed "Students" / "Training Centres";
+  the duplicate "Download Result" footer link (same target as "Check Result") was dropped.
+- Mobile menu: Home is now a TSSR/TSCC group (TSCC was missing on mobile).
+- 1024–1279 px: menu items use `px-1.5` and the logo is `w-32` so seven items fit next to "Study Centre
+  Login"; 1280 px and wider look as before.

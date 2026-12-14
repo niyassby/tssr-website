@@ -176,7 +176,7 @@ function Field({ label, value, badge=false}) {
     <div className="grid grid-cols-1 gap-1 py-3 sm:py-2">
       <div className="text-sm text-muted-foreground">{label}</div>
       {badge ?
-      <Badge className={cn(value ? "bg-emerald-600 text-white" : "bg-rose-600 text-white", "rounded-full min-w-20")} >{value ? "Pass" : "Fail"}</Badge>
+      <Badge className={cn(value ? "bg-emerald-600 text-white" : "bg-rose-600 text-white", "rounded-full min-w-20")} >{value ? "Valid" : "Revoked"}</Badge>
       :<div className={cn(" font-semibold uppercase")}>{value}</div>
     }
     </div>

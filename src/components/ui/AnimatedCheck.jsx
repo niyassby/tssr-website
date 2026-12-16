@@ -1,3 +1,5 @@
+"use client"
+
 // AnimatedCheckWithGSAP.jsx
 // React component: animated check mark using GSAP
 // Instructions:

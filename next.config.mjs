@@ -11,11 +11,14 @@ if (!isDev && !process.env.NEXT_PUBLIC_APP_URL) {
 // connect-src/img-src allow https: because API images (gallery, student photos) are served from storage hosts.
 const contentSecurityPolicy = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""} https://checkout.razorpay.com https://*.razorpay.com`,
+  // 'wasm-unsafe-eval' allows WebAssembly only (not eval): @react-pdf/renderer lays out pages with
+  // yoga-layout WASM. Without it the hall-ticket and event-slip PDFs never render.
+  `script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'${isDev ? " 'unsafe-eval'" : ""} https://checkout.razorpay.com https://*.razorpay.com`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https:",
   "font-src 'self' data:",
-  `connect-src 'self' https:${isDev ? " ws: http://localhost:*" : ""}`,
+  // data:/blob: — react-pdf fetches its embedded WASM and images (QR code) from data: URLs.
+  `connect-src 'self' https: data: blob:${isDev ? " ws: http://localhost:*" : ""}`,
   "frame-src 'self' blob: https://*.razorpay.com https://www.google.com https://maps.google.com",
   "worker-src 'self' blob:",
   "object-src 'none'",

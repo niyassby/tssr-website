@@ -55,7 +55,7 @@ const instructions = [
 ];
 
 /** Text encoded in the hall-ticket QR code (verification page on the study-centre portal). */
-export const hallTicketQrValue = (studentData) => url + "/ht-verification/" + studentData?.registrationNo;
+export const hallTicketQrValue = (studentData) => url + "/#/ht-verification/" + studentData?.registrationNo;
 
 /** `qrCodeDataURL` is resolved by the caller (HTpdf) before rendering. */
 export const HallTicketPDFDocument = ({ studentData, qrCodeDataURL }) => {

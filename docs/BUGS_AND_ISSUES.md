@@ -69,10 +69,11 @@ in this pass is marked **(draft copy)**: TSSR Council should confirm it.
 | O12 | Certificate verification | Badge said "Pass/Fail". | ✅ "Valid/Revoked" |
 | O13 | Dead code | Unused files and packages. | ✅ Removed legacy `HallTicket` component, `react-to-print`, `qrcode.react`, `public/documents/templates/*`, `logo-alt.png`, unused shadcn components (sidebar, avatar, breadcrumb, dropdown-menu, tooltip, skeleton), `use-mobile` hook and their Radix packages. `faqs.pdf` is now used by the new `/faqs` page |
 | O14 | Dependencies | `hugeicons-react` deprecated; `aos` unmaintained. | ✅ Moved to the official `@hugeicons/react` + `@hugeicons/core-free-icons` (same icon names via `src/components/icons/hugeicons.jsx`). ⚠️ `aos` kept: replacing it would change the animations |
-| O15 | Security | No CSP; token in `localStorage`; no CAPTCHA on contact. | 🟡 Content-Security-Policy added (`next.config.mjs`). `localStorage` token and CAPTCHA need backend changes |
+| O15 | Security | No CSP; token in `localStorage`; no CAPTCHA on contact. | 🟡 Content-Security-Policy added (`next.config.mjs`; see O19 for the PDF fix). `localStorage` token and CAPTCHA need backend changes |
 | O16 | Lint warnings (2) | MultiSelect ARIA; unused `handlePrint`. | ✅ `npm run lint`: 0 errors, 0 warnings. MultiSelect also rendered a second `<h1>` on `/atc-req`: now a `<span>` (looks the same) |
 | O17 | Footer year | Static pages froze the year at build time. | ✅ Year rendered on the client (`CurrentYear.jsx`) |
 | O18 | Mobile menu | "Home" was a plain link and the mobile menu had **no TSCC link**. | ✅ Home is a group (TSSR, TSCC) like on desktop |
+| O19 | Hall ticket / event slip PDF | Regression from the CSP added for O15: it blocked WebAssembly (react-pdf's layout engine) and `data:` fetches, so the PDF preview stayed blank after the form returned data. | ✅ CSP allows `'wasm-unsafe-eval'` (WebAssembly only, not `eval`) and `data:`/`blob:` in `connect-src`; hall ticket verified rendering with QR code |
 
 ### Added in the second pass (from the Adviciya audit)
 

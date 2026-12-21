@@ -124,3 +124,9 @@ Every existing page still exists; the only URL change is `/stage-franchise` → 
 - Mobile menu: Home is now a TSSR/TSCC group (TSCC was missing on mobile).
 - 1024–1279 px: menu items use `px-1.5` and the logo is `w-32` so seven items fit next to "Study Centre
   Login"; 1280 px and wider look as before.
+
+## Fix: blank hall-ticket PDF (December 2026)
+
+- The Content-Security-Policy blocked WebAssembly and `data:` fetches that `@react-pdf/renderer` needs,
+  so `/hall-ticket` (and the event entry slip) showed no PDF. `script-src` now includes
+  `'wasm-unsafe-eval'` and `connect-src` includes `data: blob:` (`next.config.mjs`).
